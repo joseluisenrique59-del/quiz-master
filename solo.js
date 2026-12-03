@@ -127,6 +127,14 @@ typeof mathematiquesDifficileP1 !== "undefined" ? mathematiquesDifficileP1 : [],
       q = { ...q, matiere: "Sciences sociales" };
     }
 
+    if (q.matiere === "Géographie") {
+      q = {
+        ...q,
+        matiere: "Sciences sociales",
+        difficulte: q.difficulte === 2 ? 1 : q.difficulte
+      };
+    }
+
     const key = `${q.matiere}|${q.difficulte}|${q.id}`;
     if (seenIds.has(key)) return false;
     seenIds.add(key);

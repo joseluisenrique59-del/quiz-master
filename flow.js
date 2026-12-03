@@ -2,9 +2,11 @@
 const SCREEN_IDS = ["welcome", "authScreen", "selection", "partsScreen", "quiz", "result", "classmatesScreen", "adminScreen"];
 
 const SUBJECTS_LIST = [
-  "Chimie", "Physique", "Mathématiques", "Biologie", "Français",
-  "Anglais", "Géographie", "Histoire - Secondaire", "Éducation civique",
-  "Sociologie et éducation civique - Secondaire", "Économie - Secondaire"
+  "Physique",
+  "Chimie",
+  "Mathématiques",
+  "Sciences sociales",
+  "Éducation à la citoyenneté"
 ];
 
 function showScreen(id) {
@@ -34,7 +36,11 @@ function chooseSubject(s) {
   }
   const n = getAllQuestions().filter(q => q.matiere === s).length;
   if (n === 0) {
-    alert("Pa gen kesyon pou " + s + " ankò.");
+    alert("Pa gen kesyon pou " + s + ".");
+    return;
+  }
+  if (typeof showParts !== "function") {
+    alert("Erè: lis pati yo pa chaje.");
     return;
   }
   showParts(s);
