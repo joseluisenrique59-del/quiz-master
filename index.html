@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>IMFA QUIZ | Institution Mixte Frère Alexis</title>
+<title>QUIZ MASTER | Learn • Play • Master</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -213,8 +213,8 @@ button{position:relative;overflow:hidden}
 <button id="music" onclick="toggleMusic()" aria-label="Musique douce">🎵</button>
 <button id="mute" onclick="toggleSound()" aria-label="Activer ou couper le son">🔊</button>
 <header>
-<h1>IMFA QUIZ</h1>
-<p>Institution Mixte Frère Alexis</p>
+<h1>QUIZ MASTER</h1>
+<p>Learn • Play • Master</p>
 <p>Le savoir, notre force ; l'excellence, notre objectif !</p>
 <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,70 480,0 720,28 C960,56 1200,6 1440,32 L1440,60 L0,60 Z" fill="#eef4ff"/></svg>
 </header>
@@ -223,7 +223,7 @@ button{position:relative;overflow:hidden}
 
 <section class="card" id="welcome">
 <div class="hero-ico">🎓</div>
-<h2>Bienvenue sur IMFA QUIZ !</h2>
+<h2>Bienvenue sur QUIZ MASTER !</h2>
 <p>Testez vos connaissances et relevez le défi !</p>
 <input type="text" id="player" placeholder="Entrez votre pseudonyme">
 <button onclick="window.start()">Commencer</button>
@@ -269,7 +269,7 @@ button{position:relative;overflow:hidden}
 </main>
 
 <footer>
-<p>© 2026 IMFA QUIZ — Institution Mixte Frère Alexis</p>
+<p>© 2026 QUIZ MASTER — Learn • Play • Master</p>
 </footer>
 
 <script>
@@ -384,7 +384,7 @@ if(pct>=50){ confetti(); sfx(true); } else { sfx(false); }
 setTimeout(()=>{ document.getElementById("resfg").style.strokeDashoffset = 326.7*(1-pct/100); },100);
 let n=0; const iv=setInterval(()=>{ n=Math.min(pct,n+Math.max(1,Math.round(pct/40))); document.getElementById("respct").textContent=n+"%"; if(n>=pct) clearInterval(iv); },40);
 const cert=document.getElementById("cert"); cert.innerHTML="";
-[["small","INSTITUTION MIXTE FRÈRE ALEXIS"],["h3","Certificat de participation"],["small","Décerné à"],["div",playerName,"nm"],["small",selectedSubject+" — "+pct+"%"]].forEach(x=>{ const e=document.createElement(x[0]); e.textContent=x[1]; if(x[2]) e.className=x[2]; cert.appendChild(e); });
+[["small","QUIZ MASTER"],["h3","Certificat de participation"],["small","Décerné à"],["div",playerName,"nm"],["small",selectedSubject+" — "+pct+"%"]].forEach(x=>{ const e=document.createElement(x[0]); e.textContent=x[1]; if(x[2]) e.className=x[2]; cert.appendChild(e); });
 let list=[];
 try{ list = JSON.parse(localStorage.getItem("imfa_scores")||"[]"); }catch(e){}
 list.push({n:playerName,m:selectedSubject,p:pct});
